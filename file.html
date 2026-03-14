@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Paltiel ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            background-color: #fdf2f8;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .animate-breathe {
+            animation: breathe 1.5s infinite ease-in-out;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(244, 114, 182, 0.4);
+            pointer-events: none;
+            z-index: -1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .profile-img {
+            box-shadow: 0 0 25px 5px rgba(244, 114, 182, 0.6);
+        }
+
+        #buttons-container {
+            position: relative;
+            height: 120px;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        #buttons-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        #no-btn {
+            transition: all 0.2s ease;
+            position: relative; /* stays beside Yes initially */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+
+    <div id="hearts-container"></div>
+
+    <main id="main-content" class="text-center z-10">
+        <div class="mb-8 relative inline-block">
+            <img
+                src="girll.jpeg"
+                alt="Paltiel"
+                class="profile-img w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white object-cover mx-auto"
+            />
+        </div>
+
+        <h1 class="cursive text-4xl md:text-6xl text-pink-600 mb-10">
+            Paltiel be my girlfriend?
+        </h1>
+
+        <div id="buttons-container">
+            <div id="buttons-row">
+                <button
+                    id="yes-btn"
+                    class="animate-breathe bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-10 rounded-full text-xl shadow-lg transition-all"
+                >
+                    Yes! 💖
+                </button>
+
+                <button
+                    id="no-btn"
+                    class="bg-red-500 text-white font-bold py-3 px-10 rounded-full text-xl shadow-lg"
+                >
+                    No
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="love-letter" class="hidden fixed inset-0 flex items-center justify-center bg-pink-100/80 p-6 z-20">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border-t-8 border-pink-400">
+            <h2 class="cursive text-3xl text-pink-600 mb-4">Dear Paltiel</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">
+                My love,<br /><br />
+I just wanted to write this because sometimes it is easier to say things properly in words. Being with you has made me really happy, and I just want you to know how much you mean to me. You are such a special person, and every time I am with you, you make everything feel better without even trying.
+I like so many things about you, your smile, your vibe, the way you talk, and just the kind of person you are. You honestly make me feel lucky, and I am really grateful to have you in my life. What I feel for you is real, and I just want more moments with you, more memories, and more time together. You mean a lot to me, and I hope you always remember that. ❤️
+            </p>
+            <p class="cursive text-2xl text-pink-500">— Dami</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const mainContent = document.getElementById('main-content');
+        const loveLetter = document.getElementById('love-letter');
+        const buttonsContainer = document.getElementById('buttons-container');
+
+        const moveButton = () => {
+            noBtn.style.position = "absolute";
+
+            const padding = 10;
+            const maxX = buttonsContainer.offsetWidth - noBtn.offsetWidth - padding;
+            const maxY = buttonsContainer.offsetHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.floor(Math.random() * Math.max(maxX, 1));
+            const randomY = Math.floor(Math.random() * Math.max(maxY, 1));
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(() => {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+                });
+
+                confetti({
+                    ...defaults,
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+                });
+            }, 250);
+
+            mainContent.classList.add('hidden');
+            loveLetter.classList.remove('hidden');
+            loveLetter.classList.add('animate-fade-in');
+        });
+
+        const createHeart = () => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        };
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
